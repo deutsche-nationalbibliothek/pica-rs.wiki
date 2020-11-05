@@ -78,3 +78,25 @@ $ echo -e "002@ \x1f0Tp1\x1e003@ \x1f012345679\x1e"
 003@ $0 123456789
 
 ```
+
+## sample
+
+```bash
+Selects a random permutation of records
+
+USAGE:
+    pica sample [FLAGS] [OPTIONS] <sample-size> [filename]
+
+FLAGS:
+    -h, --help            Prints help information
+    -s, --skip-invalid    skip invalid records
+    -V, --version         Prints version information
+
+OPTIONS:
+    -o, --output <file>    Write output to <file> instead of stdout.
+
+ARGS:
+    <sample-size>
+    <filename>
+
+```
