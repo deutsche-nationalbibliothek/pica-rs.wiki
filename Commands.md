@@ -1,6 +1,6 @@
 # Commands
 
-## pica print
+## print
 
 ```bash
 $ pica print --help
@@ -22,6 +22,37 @@ ARGS:
     <FILENAME>
 
 $ echo -e "002@ \x1f0Tp1\x1e003@ \x1f012345679\x1e" | pica print
+002@ $0 Tp1
+003@ $0 123456789
+
+```
+
+## filter
+```bash
+
+$ pica filter --help
+
+Filter records by whether the given query matches.
+
+USAGE:
+    pica filter [FLAGS] [OPTIONS] <query> [filename]
+
+FLAGS:
+    -h, --help            Prints help information
+    -v, --invert-match    Filter only records that did not match.
+    -s, --skip-invalid    skip invalid records
+    -V, --version         Prints version information
+
+OPTIONS:
+    -o, --output <file>    Write output to <file> instead of stdout.
+
+ARGS:
+    <query>       A query expression used for searching.
+    <filename>    
+
+$ echo -e "002@ \x1f0Tp1\x1e003@ \x1f012345679\x1e"
+    | pica filter -s "(003@.0 == 123456789 || 003@.0 == 234567890) && 002@.0 == Tp1"
+    | pica print
 002@ $0 Tp1
 003@ $0 123456789
 
