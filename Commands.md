@@ -1,5 +1,26 @@
 # Commands
 
+## cat
+
+```bash
+$ pica cat --help
+Concatenate records from multiple files.
+
+USAGE:
+    pica cat [FLAGS] [OPTIONS] <filenames>...
+
+FLAGS:
+    -h, --help            Prints help information
+    -s, --skip-invalid    skip invalid records
+    -V, --version         Prints version information
+
+OPTIONS:
+    -o, --output <file>    Write output to <file> instead of stdout.
+
+ARGS:
+    <filenames>...
+```
+
 ## print
 
 ```bash
