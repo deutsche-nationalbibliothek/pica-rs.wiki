@@ -98,5 +98,44 @@ OPTIONS:
 ARGS:
     <sample-size>
     <filename>
+```
 
+## json
+
+```bash
+Serialize records to JSON.
+
+USAGE:
+    pica json [FLAGS] [OPTIONS] [filename]
+
+FLAGS:
+    -h, --help            Prints help information
+    -s, --skip-invalid    skip invalid records
+    -V, --version         Prints version information
+
+OPTIONS:
+    -o, --output <file>    Write output to <file> instead of stdout.
+
+ARGS:
+    <filename>
+    
+$ echo -e "003@ \x1f0123456789\x1fab\x1e" | pica json | jq .
+[
+  [
+    {
+      "tag": "003@",
+      "occurrence": "",
+      "subfields": [
+        {
+          "code": "0",
+          "value": "123456789"
+        },
+        {
+          "code": "a",
+          "value": "b"
+        }
+      ]
+    }
+  ]
+]
 ```
